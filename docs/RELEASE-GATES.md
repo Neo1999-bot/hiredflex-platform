@@ -1,3 +1,62 @@
+## Latest evidence refresh — 30 November 2026
+
+This snapshot supersedes only the observations it explicitly updates. It records a fresh read-only review of repository/PR state, exact-head CI logs, source files, Vercel project/deployment/environment metadata, runtime-error aggregates, saved product/governance documents and the supplied Figma Make file. The only write in this run is this documentation update on the existing PR #25 branch. No secret values were decrypted; no Vercel settings, Production resources, live records, roles, migrations, Figma content, repository protections or business/legal decisions were changed.
+
+### Repository, PRs and exact-head CI
+
+- Repository `Neo1999-bot/hiredflex-platform`; default branch `main` remains `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`. PR #1 is closed and merged. The old `phase-5-postgres-verification` branch remains historical at `41ef602ef20ad15b5045cbe5c3cfaf9b59c340a0`.
+- PR #25 remains open, unmerged and mergeable against main. Current head: `340cd11f62e36294c21fd945bf6d580154e014d8`. Exact-head GitHub Actions [run 46233510419](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46233510419), job `141254351519`, completed successfully on 29 November. The inspected job shows `npm ci`, typecheck, build, packaged startup verification, lint, format check, 276 tests across 21 files and `db:verify` all passed. PostgreSQL 18.7 printed its PASS line for fresh/rerun migrations, constraints, rollback, forced HTTP submission/recruiter-review/withdrawal history-write failure rollback and clean retries, active uniqueness, reapplication, vacancy locking, concurrent submissions, candidate/company isolation and the application lifecycle. Vercel Preview status checks for the PR head passed.
+- PR #26 remains open, unmerged and mergeable against main at `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`. Exact-head [CI run 42173260357](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/42173260357), job `127745773095`, passed on 6 November: 284 tests across 21 files; packaged startup; PostgreSQL 18; signed synthetic Candidate onboarding with persisted SQL, idempotency, refusal/no-write, duplicate-email/no-linking and rollback/retry; persisted account suspension/Candidate-role removal denial; and separate signed Employer/Recruiter company and vacancy-assignment isolation. These are synthetic CI/database checks, not live Clerk/browser acceptance.
+- No submitted human reviews were returned for PR #25 or #26. Both modify `docs/PHASE-6.md`; reconcile the shared document during owner review before integration.
+- Other open PRs observed: #14, #18, #20, #21, #22, #27 and #28. #20 and #21 are non-mergeable against their older base `cda8773`; #22 is stacked on #21. PR #27 Speed Insights and #28 Web Analytics are optional instrumentation, not MVP release gates.
+- The exact-head #25 `npm ci` log reports **9 moderate severity vulnerabilities**, but does not include package names/advisory IDs. Impact on production dependencies is therefore unclassified. No `npm audit fix`, dependency upgrade or lockfile change was run. Obtain full `npm audit` and `npm audit --omit=dev` details and triage before public release; do not treat the count alone as proof of exploitable production risk.
+
+### Phase 5 / Phase 6 document reconciliation
+
+- On main, `docs/PHASE-5.md` already calls Phase 5 historical and warns not to rebuild the original sequence, but its section heading still reads `Deployment sequence`.
+- PR #25 changes that heading to `Historical deployment sequence (superseded by Phase 6)` and states that its screen-building steps were delivered in Phase 6. The same branch records the boundary: Phase 5 owns disposable PostgreSQL, lifecycle, transaction, rollback and concurrency evidence; Phase 6 owns the web interface, managed identity, onboarding and role-scoped workspaces. This reconciliation is implemented on PR #25, not yet on main.
+- Main `docs/PHASE-6.md` already contains the screen/route/API map for sign-in/onboarding, candidate skills, vacancy discovery/matches, applications, employer management and recruiter review. PR #26 appends the dated signed-onboarding and independent company/assignment isolation evidence to that shared file; it remains unmerged. Do not duplicate either implementation or confuse prototype Stages 1–2 with engineering Phase 6.
+
+### Source review and proven defects
+
+- Main `src/server.ts` and the Vercel handler in `src/app.ts` construct the database client before validating identity configuration, and call `readIdentityConfig()` twice. PR #25 reads identity once before database-client construction in both entrypoints and passes the same validated result to `buildApp`. Exact-head CI passed its packaged-startup regression checks. This is a bounded startup-order correction; it does not repair an invalid live Clerk key.
+- Main `src/auth/identity.ts` models Clerk email verification as always non-null and dereferences `item.verification.status`. PR #26 accepts the nullable provider shape and refuses a null/unverified primary or substitution by a verified secondary email. Its exact-head CI passed the related provider and persisted-onboarding checks. This fix remains on PR #26, not main.
+- No application source, schema, migration, matching, search or application-lifecycle behavior was changed by this evidence update.
+
+### Vercel deployment, environment and runtime evidence
+
+- Main project `hiredflex-platform` reports Node `24.x`, matching `package.json` (`>=24 <25`). Its latest Production deployment in the current deployment list is `dpl_FNynyLhkrr6QAVNtK3X7Y8MDdkj3`, READY at unchanged main `aa8026e`. READY is deployment metadata, not successful runtime readiness or authentication.
+- PR #25 Preview `dpl_7GATJMex9dKfFcqKqgyiQhjj2Pus` reports READY for exact head `340cd11` (target null / Preview). The separate `hiredflex-platform-ptor` Preview `dpl_AcTD1tTnrbnMRDNixBbNBroaWCYc` also reports READY for the same head, but that project reports Node `26.x`, conflicting with the repository engine. Its decryption-disabled environment inventory returned only two Production-target entries and no Preview-scoped `DATABASE_URL`/Clerk pair; its seven-day error aggregate reports 11 `DATABASE_URL is required` occurrences across 3 users, last seen 24 November. Do not use ptor for authenticated acceptance until its owner resolves the runtime/environment mismatch.
+- Main-project environment inventory used `decrypt=false`. It contains Production entries named `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `CLERK_PROXY_URL`, `AUTH_ALLOWED_ORIGINS` and `DATABASE_URL`; matching Preview names are also present. No values were decrypted or validated. The presence of names/targets does not establish that the live key values match each other or the proxy domain.
+- Fresh main-project runtime-error aggregates: no runtime errors in the last 24 hours; over seven days, 8 `Invalid Clerk publishable key` occurrences across 7 users, last seen `2026-11-24T00:42:56Z` on older deployment `dpl_8DDz71DEgb6qzvF2xV9XCSUzMtWp`. The latest 30-minute Production error/fatal log query returned no records. Quiet telemetry is not a successful health or sign-in check; the latest Production deployment is still built from main `aa8026e`.
+- Both Vercel projects report SSO protection for `all_except_custom_domains`. No temporary share link, SSO bypass or protection change was used. The exact protected Preview browser response and live session behavior therefore remain unverified.
+
+### Figma Make inspection
+
+- The supplied Make file was opened in the embedded Figma host; the Make-compatible comments reader returned an empty list.
+- The installed skill registry returned no skills. Attempting to read the Figma design-to-code skill URI was rejected as unavailable; therefore the mandatory guidance for `get_design_context` could not be loaded and that tool was not called. The separate metadata/screenshot tools do not support Make files.
+- **Current frames/screens inspected: 0; interactions inspected: 0; design tokens/variables inspected: 0; Figma changes: 0.** The existing Phase 6 table remains an application route/API map, not a verified Figma frame/node map. Visual parity and design discrepancies remain **Unknown**. Preserve accepted prototype Stages 1–2.
+
+### Saved product and governance decisions
+
+- The saved Master Product Specification defines the MVP as a connected Candidate, Employer and HiredFlex Recruiter journey around shared recruitment objects. It records prototype Stage 1 as complete and Stage 2 core as complete; those prototype labels are distinct from engineering Phase 6.
+- Candidate Data Retention Policy Draft 0.3 remains **not effective** with owner/legal decisions pending. It does not authorise real candidate intake, automated deletion or a production purge. No intake or retention operation was performed.
+
+### Must-fix release gates and verdict
+
+1. Human review of PR #25 and #26, including reconciliation of their overlapping Phase 6 documentation; do not merge automatically.
+2. Secure owner-side validation of the intended Production Clerk key pair and proxy-domain correspondence. Any Production configuration change, redeploy or recovery still needs separate explicit approval.
+3. Authorized authenticated browser access to the protected main Preview plus synthetic identities for verified-primary-email sign-in/onboarding, refresh/session persistence, sign-out and protected-route denial.
+4. Independent Candidate, Employer and Recruiter browser journeys, including company and vacancy-assignment isolation. Synthetic CI is not browser acceptance.
+5. Resolve or retire the ptor Node 26 and missing Preview-environment mismatch before using it for acceptance.
+6. Obtain package/advisory details for the 9 moderate `npm ci` findings and triage production dependency exposure before public release.
+7. Complete mobile/accessibility, backup/restore ownership, privacy/support/retention decisions before real candidate intake.
+8. Complete actual Figma Make screen/flow comparison when supported Make inspection guidance or a rendered/exported reference is available.
+
+**Release verdict remains NO-GO.** The two feature branches have green synthetic CI evidence, but both remain unreviewed and unmerged; live authentication/browser journeys are unverified; Production key values are not validated; ptor is not a valid acceptance environment; Figma visual parity is unknown; and operational/privacy gates remain open. Interviews, offers, CV uploads, notifications, billing, automated screening and optional redesign remain deferred. Matching stays informational, search independent and the accepted application lifecycle intact.
+
+---
+
 ## Latest evidence refresh — 29 November 2026
 
 This snapshot supersedes only the observations it explicitly updates. It records a fresh read-only review of main, open PRs, source differences, exact-head GitHub checks, Vercel deployment/configuration metadata, runtime-error aggregates, saved project decisions and the Figma Make access path. The only write is this documentation update on the existing PR #25 development branch. No secret values were decrypted; no Vercel settings, Production resources, live records, roles, migrations, branch protections, Figma content or business/legal decisions were changed.
