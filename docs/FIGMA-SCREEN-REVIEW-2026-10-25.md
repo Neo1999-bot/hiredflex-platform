@@ -47,8 +47,6 @@ Automated checks cover catalog expiry, source metadata exposure without database
 
 Mapping: My profile → `/#profile` → GET `/candidate/profile`, GET `/candidate/skills`, existing authenticated session name/email. Statuses mean saved account, declared skills present/absent and document verification Not checked. Missing skills do not prevent applying. CV upload, evidence verification, expanded education/experience fields and recruiter readiness scoring remain separately gated. Screenshots establish design references, not persisted verification.
 
-
-
 ## Supplemental static mobile references — reviewed 1 December 2026
 
 Five additional archived screenshots from the saved project records were opened visually on 1 December. Their filenames identify 25 October 2026 captures; they are static prototype references, not a current render of the Figma Make file. The existing 31-image review above remains unchanged. The live Make file still cannot be opened through the supported design-context path, so no current frame/node IDs, executed interactions, variables or design tokens are inferred.
