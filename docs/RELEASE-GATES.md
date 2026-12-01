@@ -1,3 +1,13 @@
+## Post-snapshot exact-head check — 1 December 2026
+
+After the 1 December read-only snapshot above, PR #25 advanced through documentation-only commits to `abe897a3c47b89b6310dc1a6bc694f4f4fea0477`. Exact-head GitHub Actions [run 46594537559](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46594537559), job `142460270451`, completed successfully: `npm ci`, typecheck, build, packaged startup, lint, Prettier, 276 tests across 21 files and disposable PostgreSQL 18.7 verification all passed. The exact-head main-project Vercel Preview `dpl_43SX2fnuyUzoZSnSh7JGbDQFFZCz` reports READY. The separate ptor Preview status check also passed, but its Node 26 / missing Preview environment mismatch remains and it is not an acceptance environment.
+
+**Security finding superseding the earlier count:** `npm ci` on this exact head reports **10 vulnerabilities: 9 moderate and 1 critical**. The install log does not identify affected package names, advisory IDs, vulnerable ranges or whether the critical issue is in production dependencies. PR #26's earlier exact-head install reported 10 moderate findings. Run `npm audit --json` and `npm audit --omit=dev --json` in the authorized Node 24 CI environment to identify the advisory and production exposure before release. No dependency, lockfile or workflow change was made in this check.
+
+The documentation-only commits do not change the application source, schema, migrations, matching, search or application lifecycle. PR #25 remains open, unmerged and awaiting human review.
+
+---
+
 ## Latest evidence refresh — 1 December 2026
 
 This read-only update supersedes only the Production environment-name and runtime-aggregate observations that it explicitly refreshes. The 2 November incident record remains historical evidence; this note does not claim live recovery. No secret values were decrypted, no Vercel settings or deployments were changed, no share link or protection bypass was created, and no live records, roles or migrations were touched.
