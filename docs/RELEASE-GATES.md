@@ -1,3 +1,34 @@
+## Exact-head and dependency audit follow-up — 1 December 2026
+
+This follow-up supersedes the earlier same-day exact-head and unclassified npm-vulnerability observations below. It records read-only deployment/environment evidence and synthetic CI only. No merge, Production change, package update, migration, real-data mutation or protection bypass was performed.
+
+### PR #25 — exact head
+
+- PR #25 remains open and unmerged on `fix/startup-identity-validation-2026-11-02`, head `5e9030a6757be3acc143661f962de3b4b3c00ca6`, based on main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`.
+- Exact-head GitHub Actions [run 46595191019](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46595191019), job `142462431585`, passed `npm ci`, typecheck, build, packaged startup, ESLint, Prettier, 276 tests across 21 files and disposable PostgreSQL 18.7 verification.
+- Main-project Preview `dpl_2ajMQbz4xz2Qd17AqtRp3Kx7w47Z` reports READY for this exact SHA. It remains an SSO-protected Preview, not authenticated browser acceptance.
+- The separate ptor Preview `dpl_JC6PVsFy4FryMAFkCZyujZq49wgp` also reports READY for the SHA, but that project runs Node 26.x and its current environment inventory has no Preview-scoped database/Clerk variables. Do not use it for acceptance. The main project is configured for Node 24.x.
+- The latest Production-target deployment returned by Vercel is `dpl_FNynyLhkrr6QAVNtK3X7Y8MDdkj3`, READY but still built from main `aa8026e`. READY is deployment state, not runtime or sign-in acceptance.
+- Vercel runtime-error aggregates returned no groups in the last 24 hours for either project. This is a quiet telemetry window, not proof of a successful authenticated journey.
+
+### Dependency audit — exact CI evidence
+
+- The branch-scoped diagnostic in [PR #29](https://github.com/Neo1999-bot/hiredflex-platform/pull/29), commit `48d57330e8937f5f2ddb0dec83d3466e9856d1c4`, ran [GitHub Actions 46596638965](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46596638965), job `142467284354`, successfully on Node 24.
+- `npm audit --json` reports **10 total: 9 moderate, 1 critical**. `npm audit --omit=dev --json` reports **zero production dependency vulnerabilities**.
+- The critical finding is transitive `cross-spawn@7.0.6` through dev dependency `eslint@10.11.0`; affected range 7.0.0–7.0.6. Advisory [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) concerns command injection on Windows when spawning batch files.
+- The nine moderate dev-tool findings are `@eslint/config-array@0.23.5`, `@typescript-eslint/eslint-plugin@8.70.1`, `@typescript-eslint/parser@8.70.1`, `@typescript-eslint/type-utils@8.70.1`, `@typescript-eslint/typescript-estree@8.70.1`, `@typescript-eslint/utils@8.70.1`, `eslint@10.11.0`, `minimatch@10.2.6` and `typescript-eslint@8.70.1`. The minimatch finding references [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249). The lockfile marks these packages as development dependencies.
+- npm reports a compatible fix as available for each finding. **No `npm audit fix`, dependency update or lockfile change was performed.** This is a development-toolchain security item, not a production dependency exposure in the current audit. A separate reviewed lockfile-only remediation should preserve Node 24, run the complete test/PostgreSQL gate and recheck both audit scopes.
+
+### Figma and live acceptance boundary
+
+- The exact supplied Figma Make file was opened in the embedded Figma view and its comments endpoint returned no comments. The installed skill registry is empty, so the mandatory design-to-code guidance is unavailable; no live Make frames, interactions, variables or tokens were rendered or inspected. No Figma edits were made.
+- Existing archived screenshot reviews remain dated visual references. They do not establish current Make parity or a two-way integration.
+- SSO protection remains enabled. No temporary share link or protection bypass was created. Live sign-in/session persistence/sign-out, fresh onboarding and independent Candidate/Employer/Recruiter browser journeys remain NOT VERIFIED.
+
+**Release verdict: NO-GO.** Production authentication and role/browser acceptance, recovery evidence, privacy/retention decisions, mobile/accessibility and current Figma visual acceptance remain open. The dependency audit is classified as dev-only, with no production findings in the omit-dev audit; its lockfile remediation remains a separate review item. No business registration or launch decision is implied.
+
+---
+
 ## Post-snapshot exact-head check — 1 December 2026
 
 After the 1 December read-only snapshot above, PR #25 advanced through documentation-only commits to `abe897a3c47b89b6310dc1a6bc694f4f4fea0477`. Exact-head GitHub Actions [run 46594537559](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46594537559), job `142460270451`, completed successfully: `npm ci`, typecheck, build, packaged startup, lint, Prettier, 276 tests across 21 files and disposable PostgreSQL 18.7 verification all passed. The exact-head main-project Vercel Preview `dpl_43SX2fnuyUzoZSnSh7JGbDQFFZCz` reports READY. The separate ptor Preview status check also passed, but its Node 26 / missing Preview environment mismatch remains and it is not an acceptance environment.
