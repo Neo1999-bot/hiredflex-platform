@@ -1,3 +1,32 @@
+## Exact-head audit and access follow-up — 2 December 2026, 09:10 SAST
+
+This follow-up supersedes the earlier statement in this day's snapshot that a fresh full and production-only audit was still pending. It records the exact PR #30 lockfile after the existing diagnostic was reused on that branch. It does not authorize merge, Production changes, live migration, public intake or candidate-data mutation.
+
+### Exact PR #30 verification
+
+- PR #30 remains open/unmerged against main. Its current head is `2b440f2ab9cc8e2f7fa195e5fea417db82cf2c52` on `chore/npm-audit-diagnostic-cross-spawn-fix-2026-12-02`. The previous lockfile-only commit `b7606f74eef3f8ccfde4004577df83f7c504e0d2` changes only the transitive `cross-spawn` entry from 7.0.6 to 7.1.2; the follow-up commit adds the already-reviewed branch-scoped audit step from PR #29 to this branch's workflow. No `package.json` range or runtime dependency changed.
+- Exact-head GitHub Actions [run 46830907969](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46830907969), job `143287449287`, completed successfully. It passed `npm ci`, the audit diagnostic, typecheck, build, packaged startup verification, lint, format check, Vitest and disposable PostgreSQL 18 verification. Logs record 272 tests across 20 files and the PostgreSQL PASS line covering fresh migrations/rerun, rollback, forced history-write failures/retries, active uniqueness, reapplication, vacancy locking, concurrent submissions, candidate/company isolation and the HTTP lifecycle.
+- **Full dependency audit:** 9 moderate, 0 high, 0 critical. The prior critical `cross-spawn@7.0.6` finding is no longer reported after the lockfile pin to 7.1.2. Remaining findings are development tooling: `@eslint/config-array`, `@typescript-eslint/eslint-plugin`, `@typescript-eslint/parser`, `@typescript-eslint/type-utils`, `@typescript-eslint/typescript-estree`, `@typescript-eslint/utils`, `eslint`, `minimatch` and `typescript-eslint`. npm reports compatible fixes available; no further upgrade was applied.
+- **Production-only audit:** 0 findings; `npm audit --omit=dev` exited 0. The full audit exited 1 because the nine moderate development-tool findings remain. The diagnostic is non-blocking by design, so the green CI job must not be described as a clean full audit.
+- PR #30 Preview deployment `dpl_13w3Qm3Vh88VpM5un55b2i2fU5Rq` reports READY for exact head `2b440f2`. This is deployment metadata only, not browser or identity acceptance. PR #30 remains unmerged; main still has the old lockfile.
+
+### PR #25 and repository state
+
+- Main remains `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`; PR #1 is closed/merged and `phase-5-postgres-verification` remains historical.
+- PR #25 remains open at `2f6fac6957db292b6731871be23acac909c285bc`. Exact-head [run 46829877433](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46829877433), job `143283997227`, passed the standard Node 24 workflow. This is separate from PR #30's audit and test counts.
+- PR #26 remains open at `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`; its last exact-head CI remains the 6 November run [42173260357](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/42173260357). Synthetic onboarding/role-isolation coverage is not live browser acceptance.
+- The Phase 5 branch copy labels its original deployment sequence historical and superseded by Phase 6. Phase 5 owns disposable PostgreSQL/lifecycle/rollback/concurrency verification; Phase 6 owns the web interface, managed identity, onboarding and role-scoped workspaces. Main's docs remain stale until the review branches are integrated.
+
+### Current inspection limits
+
+- The Vercel project metadata confirms Node 24.x and SSO protection remains enabled for `all_except_custom_domains`. The PR #30 Preview is READY, but no protected browser session was opened and no share link or protection bypass was created.
+- A fresh Vercel runtime-error aggregate request returned HTTP 403. No current 24-hour/seven-day runtime-error conclusion is claimed from this run. The connector's suggested CLI fallback would require a Vercel sandbox; no paid sandbox was provisioned.
+- The supplied Figma Make comments endpoint returned no comments. Session creation rejected the `/make/` file as unsupported; Make metadata/screenshot paths are unsupported, the required design-to-code skill is not installed, and the web URL is inaccessible through the web inspection path. No current frames, interactions, variables or components were inspected and no Figma content changed. The existing static screenshot review remains historical reference only.
+
+**Release verdict remains NO-GO.** The audit has narrowed the dependency issue to nine moderate development-tool findings and confirmed zero production-only findings, but the full audit is not clean. Coordinated review of PR #25/#26/#30, authenticated Preview/browser acceptance for Candidate/Employer/Recruiter journeys, secure Production identity validation, backup/restore review, effective privacy/retention decisions, mobile/accessibility acceptance and current Figma visual comparison remain outstanding. No merge, Production promotion/configuration change, live migration, real candidate-data mutation, paid provisioning or external communication occurred.
+
+---
+
 ## Latest evidence refresh — 2 December 2026
 
 This refresh supersedes the 1 December statement that no lockfile remediation had been made, but only for the single `cross-spawn` entry described below. It records current repository, CI, Vercel, dependency, saved-document and Figma observations. It authorises no merge, Production change, migration, real candidate-data test or public intake.
