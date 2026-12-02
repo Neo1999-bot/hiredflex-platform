@@ -1,3 +1,49 @@
+## Latest evidence refresh — 2 December 2026
+
+This refresh supersedes the 1 December statement that no lockfile remediation had been made, but only for the single `cross-spawn` entry described below. It records current repository, CI, Vercel, dependency, saved-document and Figma observations. It authorises no merge, Production change, migration, real candidate-data test or public intake.
+
+### Repository and open review state
+
+- Main remains `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`. PR #1 is closed and merged at `2eb6661b15cbc31887b233250a7eb50dd33be22b`. The old `phase-5-postgres-verification` branch remains historical at `41ef602ef20ad15b5045cbe5c3cfaf9b59c340a0`.
+- Current open PRs: #14, #18, #20, #21, #22, #25, #26, #29 and #30. PRs #14, #18, #20 and #21 are reported non-mergeable against their current bases; #22 is stacked on #21 and is not a direct-main integration. PRs #25, #26, #29 and #30 are reported mergeable but remain open and unreviewed.
+- PR #25 is open at `60826ada0c1d1efc8aff6418d5bc2e9ad09efd3d`; exact-head GitHub Actions [run 46597625122](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46597625122) completed successfully.
+- PR #26 is open at `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`; exact-head [run 42173260357](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/42173260357) completed successfully. Its synthetic signed-onboarding, persisted account/role denial and Employer/Recruiter company/assignment isolation remain open-branch evidence, not live Clerk/browser acceptance.
+- PR #29 is open at `48d57330e8937f5f2ddb0dec83d3466e9856d1c4`; [run 46596638965](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46596638965) completed successfully. Its branch-only audit step has `continue-on-error: true` and writes findings to the Actions step summary. A green job does not mean the audit is clean; this connector did not expose that summary in the current run.
+- PR #30 is open at `b7606f74eef3f8ccfde4004577df83f7c504e0d2`; exact-head [run 46827631877](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/46827631877) completed successfully. The job passed `npm ci`, typecheck, build, packaged startup verification, lint, format check, tests and disposable PostgreSQL verification. The main-branch workflow used by PR #30 does not contain PR #29's audit step, so this run did not execute `npm audit`.
+
+### Dependency remediation — PR #30
+
+The 1 December detailed audit snapshot recorded 10 findings in the full tree (9 moderate, 1 critical) and zero in the production-only audit. The critical item was transitive development dependency `cross-spawn@7.0.6` through ESLint. The nine moderate findings were in the ESLint / TypeScript-ESLint / minimatch development-tooling chain. These are the last detailed audit figures available; they predate the PR #30 lockfile change and must be rechecked against its exact head.
+
+PR #30 changes only the `node_modules/cross-spawn` lockfile entry from 7.0.6 to 7.1.2. The existing ESLint range `^7.0.6` is unchanged; no `package.json` range, runtime dependency or application source is changed. Version 7.1.2 includes the 7.1.1 security correction and subsequent path fix. See [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f), [upstream v7.1.1](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.1) and [upstream v7.1.2](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2). The 8.0.0 major line is not selected because it changes module/API behavior.
+
+The successful `npm ci` on PR #30 validates lock consistency and the fetched package integrity. It does not replace a fresh full and production-only audit. Do not claim the remaining moderate findings are resolved until those exact-head audit results are reviewed. Main still contains the old lockfile until a human-reviewed merge.
+
+### Vercel and access observations
+
+- Main project `hiredflex-platform` is configured for Node 24.x. PR #30 Preview deployment `dpl_5p1fgx9sfU5Uj7LqByVNucC7S8X8` is READY for the exact PR #30 SHA. This is deployment metadata, not authenticated browser acceptance.
+- The latest Production deployment `dpl_FNynyLhkrr6QAVNtK3X7Y8MDdkj3` is READY but still sourced from main `aa8026e`; no Production deployment was triggered by this refresh.
+- A decryption-disabled inventory lists Production names `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `CLERK_PROXY_URL`, `AUTH_ALLOWED_ORIGINS` and `DATABASE_URL`; Preview-scoped Clerk, origin and database names are also present. No values were decrypted or validated. The `CLERK_PROXY_URL` entry retains a note that it was prepared for reviewed PR #19 only and requires the Production live key pair and explicit deployment approval.
+- Vercel runtime-error aggregates returned no groups for the main project in the last 24 hours or seven days. A quiet telemetry window does not prove successful sign-in, session persistence or role acceptance.
+- The separate ptor project remains Node 26.x and its project-level inventory contains only two Production-target entries, with no Preview-scoped database/Clerk pair. Do not use it for acceptance.
+- A direct read-only open of the exact PR #30 Preview URL was inaccessible through the available web path. No share link was created and no protection was bypassed. Browser acceptance remains unverified.
+
+### Phase 5 / Phase 6 documentation boundary
+
+- Main's `docs/PHASE-5.md` still contains older October evidence; main's `docs/PHASE-6.md` still maps application routes/APIs from the 25 October inspection; main's `docs/RELEASE-GATES.md` is headed 25 October. These main-branch documents are stale relative to current open-PR evidence.
+- The PR #25 branch contains the corrected historical Phase 5 deployment-sequence heading, the Phase 5/6 responsibility boundary and release snapshots through 1 December. PR #26 adds newer Phase 6 synthetic onboarding and persisted role/company-assignment evidence. Both PRs change overlapping Phase 6/release documentation and require coordinated human review before integration.
+- Phase 5 owns disposable PostgreSQL migrations, lifecycle, transaction, rollback and concurrency verification. Phase 6 owns the web interface, managed identity, onboarding and role-scoped workspaces. Neither synthetic CI nor a READY deployment proves live Clerk/browser acceptance.
+
+### Figma and saved project decisions
+
+- The supplied Make file's comments endpoint returned no comments. Figma session creation rejected the `/make/` file as an unsupported session type; the installed skill registry is empty, and the required design-to-code guidance is unavailable. No frames, screens, interactions, tokens or components were inspected; no Figma content was changed. The existing route/API map remains a comparison target, not verified frame-to-route parity or two-way synchronisation.
+- The saved Master Product Specification records Stage 1 complete and Stage 2 core complete. Stage 2's prototype/mock state remains distinct from persisted application APIs. Preserve both accepted prototype stages.
+- Candidate Retention Policy Draft 0.3 remains not effective, has no effective date and authorises neither candidate intake nor automated deletion. Legal scope and owner approval remain outstanding.
+
+**Release verdict: NO-GO.** Must-fix gates remain: coordinated human review of PR #25/#26/#30; fresh full and production-only audit on PR #30's exact lockfile; authenticated Preview sign-in/session/refresh/sign-out; independent synthetic Candidate, Employer and Recruiter browser journeys and isolation; Production Clerk key/proxy correspondence and runtime acceptance; backup/restore review; privacy/retention decisions; mobile/accessibility acceptance; and actual Figma visual comparison. No merge, Production setting/deployment change, live migration, real candidate-data mutation, paid resource, external communication or business/legal commitment occurred in this refresh.
+
+---
+
 ## Exact-head and dependency audit follow-up — 1 December 2026
 
 This follow-up supersedes the earlier same-day exact-head and unclassified npm-vulnerability observations below. It records read-only deployment/environment evidence and synthetic CI only. No merge, Production change, package update, migration, real-data mutation or protection bypass was performed.
