@@ -30,6 +30,96 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Report dependency advisory exposure (diagnostic only)
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'chore/npm-audit-diagnostic-')
+        continue-on-error: true
+        shell: bash
+        run: |
+          all_exit=0
+          npm audit --json > "$RUNNER_TEMP/npm-audit-all.json" || all_exit=$?
+          production_exit=0
+          npm audit --omit=dev --json > "$RUNNER_TEMP/npm-audit-production.json" || production_exit=$?
+          ALL_AUDIT_EXIT="$all_exit" PRODUCTION_AUDIT_EXIT="$production_exit" node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from "node:fs";
+          import { join } from "node:path";
+
+          const files = [
+            ["All dependencies", "npm-audit-all.json", process.env.ALL_AUDIT_EXIT],
+            ["Production dependencies", "npm-audit-production.json", process.env.PRODUCTION_AUDIT_EXIT],
+          ];
+          const cell = (value) =>
+            String(value ?? "—").replaceAll("|", "\\|").replace(/[\r\n]+/g, " ");
+          const sections = ["## npm audit diagnostic", ""];
+          let unreadable = false;
+
+          for (const [label, filename, exitCode] of files) {
+            let report;
+            try {
+              report = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, filename), "utf8"));
+            } catch (error) {
+              unreadable = true;
+              sections.push(`### ${label}`, "", `Audit output unavailable: ${cell(error.message)}`, "");
+              continue;
+            }
+
+            const counts = report.metadata?.vulnerabilities;
+            if (!counts) {
+              unreadable = true;
+              sections.push(
+                `### ${label}`,
+                "",
+                `Audit did not return vulnerability metadata (exit ${cell(exitCode)}): ${cell(report.error?.summary ?? report.message ?? "unknown registry or audit error")}`,
+                "",
+              );
+              continue;
+            }
+
+            sections.push(
+              `### ${label}`,
+              "",
+              `Audit exit code: ${cell(exitCode)}`,
+              "",
+              "| Info | Low | Moderate | High | Critical | Total |",
+              "|---:|---:|---:|---:|---:|---:|",
+              `| ${counts.info ?? 0} | ${counts.low ?? 0} | ${counts.moderate ?? 0} | ${counts.high ?? 0} | ${counts.critical ?? 0} | ${counts.total ?? 0} |`,
+              "",
+            );
+
+            const findings = Object.entries(report.vulnerabilities ?? {}).sort(
+              ([nameA, a], [nameB, b]) =>
+                ["critical", "high", "moderate", "low", "info"].indexOf(a.severity) -
+                  ["critical", "high", "moderate", "low", "info"].indexOf(b.severity) ||
+                nameA.localeCompare(nameB),
+            );
+
+            if (findings.length === 0) {
+              sections.push("No vulnerable packages reported for this dependency scope.", "");
+              continue;
+            }
+
+            sections.push(
+              "| Package | Severity | Direct | Affected range | Fix available | Advisory |",
+              "|---|---|---:|---|---|---|",
+            );
+            for (const [name, finding] of findings) {
+              const advisories = (finding.via ?? [])
+                .filter((item) => typeof item === "object")
+                .map((item) => `${item.title ?? item.name ?? item.source ?? "Advisory"} ${item.url ?? ""}`)
+                .join("; ");
+              sections.push(
+                `| ${cell(name)} | ${cell(finding.severity)} | ${finding.isDirect ? "yes" : "no"} | ${cell(finding.range)} | ${cell(JSON.stringify(finding.fixAvailable))} | ${cell(advisories || (finding.via ?? []).join("; "))} |`,
+              );
+            }
+            sections.push("");
+          }
+
+          const summary = sections.join("\n");
+          console.log(summary);
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+          }
+          if (unreadable) process.exitCode = 1;
+          NODE
       - run: npm run typecheck
       - run: npm run build
       - run: npm run verify:startup
