@@ -30,7 +30,7 @@ The exact CI run's `db:verify` step passed with the backup/restore requirement e
 
 1. **Stale/diverged base:** first reconcile the ten commits since the PR's merge base. Do not merge this head as-is.
 2. **Workflow coupling:** the PR modifies the shared PostgreSQL CI workflow to pass the service container ID and require the rehearsal. Confirm the current workflow's service/container context before porting.
-3. **Verifier drift:** `scripts/verify-postgres.ts` changed on both the PR and likely subsequent main revisions. Port the bounded backup call into the current verifier only after reviewing the intervening diff.
+3. **Verifier drift:** `scripts/verify-postgres.ts` changed on both the PR and subsequent main revisions. Port the bounded backup call into the current verifier only after reviewing the intervening diff.
 4. **Command/container assumptions:** revalidate the Docker service ID format and availability of `pg_dump` / `pg_restore` in the current PostgreSQL image. Exact historical CI success is evidence for the old workflow only.
 5. **Snapshot assumptions:** the implementation asserts twelve public base tables and four migration rows. Compare those expectations with current migrations/schema before reuse.
 6. **Recovery scope:** this proves a disposable logical database rehearsal only. It does not establish Neon managed backups/PITR, production restore, external-store recovery, ownership/ACL restoration, RPO/RTO, capacity or launch readiness.
@@ -40,10 +40,22 @@ The exact CI run's `db:verify` step passed with the backup/restore requirement e
 
 Create a fresh development branch from current `main`, compare the current verifier, workflow, migrations and tests with PR #20, then port only the still-valid isolated rehearsal. Run the complete Node 24 workflow and confirm the PostgreSQL job actually executes `pg_dump` and `pg_restore` on the exact new head. Keep the PR open for human review; do not merge or touch managed/production databases.
 
+## PR #31 documentation CI — 4 December 2026
+
+The documentation review itself is now verified on its exact head `30d431275a350d85f418617d16da175acea6f6cc`.
+
+- Workflow [47048706457](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47048706457): completed, conclusion **success**.
+- Job `144054841559`: success.
+- Completed steps: npm ci, typecheck, build, startup verification, lint, format check, tests and `db:verify`; all reported success.
+- This is the repository's normal PostgreSQL verifier on PR #31. It does **not** execute the optional backup/restore rehearsal, because current main's workflow does not set `REQUIRE_BACKUP_RESTORE` or `TEST_POSTGRES_CONTAINER_ID`.
+- PR #31 remains open and unmerged. GitHub reports it mergeable; no submitted human review was returned.
+- Vercel's PR comment reports the documentation Preview deployment READY. This is deployment status, not authenticated application acceptance.
+
 ## Release-gate classification
 
 - Disposable logical backup/restore: **historically tested on PR #20 exact head**.
 - Current-main backup/restore: **not verified**.
+- PR #31 documentation checks: **tested and passing on exact head**.
 - Managed-provider recovery and Production restore: **not tested**.
 - Figma visual comparison: **not tested by this review**.
 - Authenticated Candidate/Employer/Recruiter browser acceptance: **not established by this review**.
