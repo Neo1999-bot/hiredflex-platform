@@ -61,3 +61,37 @@ The documentation review itself is now verified on its exact head `30d431275a350
 - Authenticated Candidate/Employer/Recruiter browser acceptance: **not established by this review**.
 
 This document records evidence and boundaries; it does not change policy, retention decisions, launch status or authority.
+
+## Exact-head recheck — 5 December 2026
+
+The previous run's pending CI has now completed successfully on the latest PR #31 head:
+
+- Head: `ed9d2f6cdf88bc751c51fea868d1d788e54949e3`.
+- Workflow [47283685894](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47283685894), run 146: completed, conclusion **success**.
+- Job `144875112901`: success.
+- All 16 job steps passed, including container initialisation, `npm ci`, typecheck, build, packaged startup, lint, format check, Vitest and `npm run db:verify`.
+- The PostgreSQL service container was started and the normal disposable PostgreSQL verifier passed.
+- As above, this workflow does not set `REQUIRE_BACKUP_RESTORE` or `TEST_POSTGRES_CONTAINER_ID`; it is not a backup/restore execution.
+
+PR #31 remains open and unmerged. No submitted human review was returned at this recheck.
+
+## Correction from current-main release-gate evidence
+
+The current `docs/RELEASE-GATES.md` contains more detailed dated Preview acceptance evidence than the short release summaries in earlier status updates conveyed. Its 25 October 2026 sections record:
+
+- Existing-account Clerk sign-in, reload persistence and sign-out in the protected Preview.
+- A single mapped identity with Candidate plus company-scoped Employer and Recruiter roles.
+- Employer vacancy draft/requirements, recruiter assignment, publication and requirement lock.
+- Candidate discovery, informational match explanation, application submission, duplicate rejection and history.
+- Assigned recruiter Reviewing/Shortlisted and rejection transitions, candidate withdrawal and reapplication.
+- Vacancy closure and HTTP 404 checks for foreign-company and unassigned-recruiter vacancy access.
+
+The same source explicitly limits that evidence: the role journeys used one identity holding all three roles; it does not prove independent-user/session isolation. The release checklist still leaves new-account onboarding/verified-email and duplicate-account handling, independent cross-account visibility, selected direct-API edge cases, mobile/full browser audit, Production DB/Clerk/origin/migration acceptance, managed backup/restore, retention approval and Figma comparison outstanding.
+
+Accordingly, the accurate status is **historical single-account Preview workflow acceptance recorded; independent-user and current-deployment re-acceptance outstanding**. Do not describe all live role workflows as wholly untested, and do not promote the October evidence into a claim that today's deployment was re-tested.
+
+This review's evidence refresh did not rerun browser acceptance, inspect live records or change any environment. The source is versioned at current main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`; dated evidence remains dated.
+
+## Saved project-document cross-check
+
+The Library handover dated 18 October 2026 is an earlier snapshot. It correctly separates implemented core journeys from remaining live acceptance and explicitly lists interviews/offers, CV uploads, notifications, billing and automated screening as outside the accepted release. The Master Product Specification's prototype stages are not engineering Phase 5/6. The Candidate Data Retention Policy Draft 0.3 remains not effective and does not authorise intake or automated disposal. The current repository release gates and current owner mandate govern this engineering review; no business/legal decision is inferred.
