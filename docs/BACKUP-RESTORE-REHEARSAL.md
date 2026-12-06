@@ -43,7 +43,6 @@ Restore into quarantine. Restrict application access, load the separately preser
 
 Saved Draft 0.3 was re-read in full on 30 October. Its no-effective-date, no-intake and no-automatic-purge limits remain distinct from conditional owner governance approval; the proposed backup period is not a verified provider guarantee. No policy text, statutory conclusion or approval scope is changed by this rehearsal.
 
-
 ## Current-main port verification — 6 December 2026
 
 The fresh main-based implementation is recorded in [PR #32](https://github.com/Neo1999-bot/hiredflex-platform/pull/32), branch `codex/phase5-backup-restore-current-main-2026-12-06`. Exact code head `42eb9c1714eddabf8daa8f9fed8e61d84a892642` passed GitHub Actions [run 47616576348](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47616576348), job `145977955696`, on 6 December 2026.
