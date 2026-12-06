@@ -42,3 +42,16 @@ No erasure workflow exists and no deletion is activated. Before any future appro
 Restore into quarantine. Restrict application access, load the separately preserved ledger, assess holds/legal exceptions and apply only previously authorised suppressions through the separately reviewed deletion process. Verify each affected store and record partial provider failures before reopening access. A backup containing the same old ledger cannot prove current suppression state; the replay process must fail closed when the authoritative ledger is unavailable. This is a future design, not an implemented ledger, purge permission or promise that provider backups are erased.
 
 Saved Draft 0.3 was re-read in full on 30 October. Its no-effective-date, no-intake and no-automatic-purge limits remain distinct from conditional owner governance approval; the proposed backup period is not a verified provider guarantee. No policy text, statutory conclusion or approval scope is changed by this rehearsal.
+
+
+## Current-main port verification — 6 December 2026
+
+The fresh main-based implementation is recorded in [PR #32](https://github.com/Neo1999-bot/hiredflex-platform/pull/32), branch `codex/phase5-backup-restore-current-main-2026-12-06`. Exact code head `42eb9c1714eddabf8daa8f9fed8e61d84a892642` passed GitHub Actions [run 47616576348](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47616576348), job `145977955696`, on 6 December 2026.
+
+- Node 24 `npm ci`, typecheck, build, packaged startup, ESLint, Prettier and Vitest all passed.
+- Vitest: **278 tests across 21 files passed**, including six negative backup/restore boundary tests.
+- The disposable PostgreSQL 18 step ran with `REQUIRE_BACKUP_RESTORE=1` and the CI service container ID.
+- Its log explicitly reports: `PASS: synthetic PostgreSQL 18 pg_dump/pg_restore, twelve table contents, history, four migration rows, constraints/indexes/enums, normalization, restored FK/active uniqueness and unchanged source`.
+- The existing migration, rollback, concurrency, ownership-isolation and HTTP lifecycle verifier also passed.
+
+This closes the **synthetic CI logical backup/restore rehearsal** for this exact code revision. It does not verify Neon managed backups/PITR, production restore, provider/cluster ownership or ACLs, external stores, capacity, RPO/RTO, retention/suppression or launch readiness. The subsequent documentation-only evidence commit requires its own exact-head CI check; the code result above remains tied to the stated SHA.
