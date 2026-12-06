@@ -34,6 +34,17 @@ Local unit tests, typecheck, lint, format and build are required. CI `db:verify`
 
 Live provider sign-in and browser end-to-end checks remain required after Clerk installation. Production needs its own database/configuration and migration verification. Do not label an unconfigured preview as the completed production platform.
 
+## Additional synthetic identity acceptance — PR #26, not yet in main
+
+PR [#26](https://github.com/Neo1999-bot/hiredflex-platform/pull/26) contains additional signed-request verification that must be reused rather than reimplemented:
+
+- Candidate onboarding uses the normal JWT verifier with ephemeral RS256/JWKS and synthetic profile responses, then checks persisted SQL creation, idempotency, duplicate-email refusal without email-only linking, Candidate-only assignment and rollback after a forced final insert failure.
+- Account suspension and Candidate-role removal are tested with a single exact, unexpired synthetic JWT; protected session/profile/skills/onboarding requests fail closed and the verifier restores the original synthetic account/role state.
+- Separate synthetic Employer and Recruiter identities are checked against persisted company scope and recruiter-vacancy assignment. Foreign-company and unassigned reads return 404; cross-role requests return 403 despite misleading Employer metadata.
+- Exact CI runs recorded by PR #26: [41785870939](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/41785870939), [41979116379](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/41979116379), and [42173260357](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/42173260357). The 6 November run reports 284 tests across 21 files and the dedicated onboarding, persisted account/role denial, company-role isolation and existing PostgreSQL lifecycle PASS lines.
+
+**Integration status:** PR #26 is open and its code/evidence is not on current main `aa8026e`. These are strong synthetic signed-HTTP/SQL acceptance results, not live Clerk browser signup, email delivery, cookie/session refresh/revocation, sign-out or independently authenticated live-user journeys. Do not duplicate this verifier work. Re-run the exact PR head CI if it changes and require human review before integration.
+
 ## Figma-to-application flow map
 
 Reference: [HiredFlex prototype](https://www.figma.com/make/xNiwwAOZfsOz5tjWHEDmeK/HiredFlex-%E2%80%94-Stage-1-COMPLETE-%E2%80%94-26-Sep-2026).
