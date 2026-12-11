@@ -36,6 +36,14 @@ Local Chromium verification of the fix covers mobile/desktop navigation outside 
 
 The owner added six workstreams on 25 October 2026: application completion, domain/publishing, business-registration preparation, ThothFlex, partner development and gated TVET adoption. They are tracked in [THOTHOS-OPERATING-MANDATE.md](THOTHOS-OPERATING-MANDATE.md); domain tool results are in [DOMAIN-SHORTLIST.md](DOMAIN-SHORTLIST.md). This is additive scope for planned increments and preserves the current release boundaries and unchecked gates below. It does not mean Airtable, WhatsApp integration, CV tracking, ThothFlex, registration, outreach or the college pilot is complete.
 
+## Evidence reconciliation — 6 December 2026
+
+The current-main release checklist below is preserved as dated 25 October Preview acceptance; it must not be confused with later unmerged engineering branches.
+
+- **PR #26** adds SQL-backed signed onboarding, account/role-denial and independent synthetic Employer/Recruiter company-isolation verification. Its exact CI runs are recorded in PR #26; the branch remains unmerged and these checks are not current-main release evidence.
+- **PR #20** contains a substantive disposable PostgreSQL 18 `pg_dump`/`pg_restore` rehearsal, but its branch is diverged (1 ahead, 10 behind current main). Historical run 41014452079 passed on its old head. The fresh main-based port in PR #32 passed exact-head CI run [47616576348](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47616576348) on code SHA `42eb9c1714eddabf8daa8f9fed8e61d84a892642`: 278 tests/21 files and an explicit PostgreSQL 18 `pg_dump`/`pg_restore` PASS line. A subsequent documentation-only commit is subject to its own CI.
+- **PR #25** records a Production Clerk proxy/startup incident and fail-closed correction. Its 2 December inventory confirmed variable names/targets only, not secret values or issuer/proxy correspondence. The last recorded Production HTTP 500 and incomplete-proxy observations are historical; a fresh authenticated runtime check is still required. No Production settings or deployment are changed by this branch.
+
 ## Current release checklist
 
 This is the authoritative checklist after the live preview acceptance run on 25 October 2026. The dated sections below preserve earlier evidence and are historical snapshots.
