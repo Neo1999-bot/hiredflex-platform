@@ -12,7 +12,7 @@ See [25 October audit](docs/AUDIT-2026-10-25.md) for the inspected main/PR/deplo
 
 ## Current release status
 
-The development branch contains the Phase 5/6 same-origin web workspaces and managed Clerk identity integration. Owner-reviewed PRs #3–6 have been consolidated into that branch; PR #1 to main remains open while release gates are unresolved. The sections below describe incremental phase deliveries; their original exclusions are historical stage boundaries. Use [Release gates](docs/RELEASE-GATES.md) for current verification evidence, access blockers and launch requirements. This is not a production-readiness claim.
+Main contains the Phase 5/6 same-origin web workspaces and managed Clerk identity integration. PR #1 was merged into main on 25 October 2026; its historical description and earlier status notes are not the current open-PR inventory. The sections below describe incremental phase deliveries; their original exclusions are historical stage boundaries. Use [Release gates](docs/RELEASE-GATES.md) for current verification evidence, access blockers and launch requirements. This is not a production-readiness claim.
 
 ## Phase 3 engineering foundation
 
