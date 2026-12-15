@@ -171,7 +171,6 @@ Owner confirms formal WhatsApp and Google Forms intake has not started. Existing
 
 RETENTION-POLICY-DRAFT.md v0.2 adds conditional operational rows and provider, minimisation, access, consent-version, Information Officer registration and incident-response requirements. The schedule is not effective and no deletion runs. Before real intake, approve the actual notice/scope, register the appropriate officer, confirm operators/providers, complete the synthetic QA/delivery and privacy checks, and resolve applicable candidate-fee/service boundaries as recorded in REGISTRATION-PREPARATION.md. These documentation additions do not tick implementation or production gates and do not expand the platform's accepted stages.
 
-
 ## Continuation verification — 14 December 2026
 
 This dated addendum records only fresh evidence inspected on 14 December; it does not replace the 25 October live Preview acceptance record or the 28 October Production authentication recovery audit.
