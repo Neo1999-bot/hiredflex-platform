@@ -36,6 +36,14 @@ Local Chromium verification of the fix covers mobile/desktop navigation outside 
 
 The owner added six workstreams on 25 October 2026: application completion, domain/publishing, business-registration preparation, ThothFlex, partner development and gated TVET adoption. They are tracked in [THOTHOS-OPERATING-MANDATE.md](THOTHOS-OPERATING-MANDATE.md); domain tool results are in [DOMAIN-SHORTLIST.md](DOMAIN-SHORTLIST.md). This is additive scope for planned increments and preserves the current release boundaries and unchecked gates below. It does not mean Airtable, WhatsApp integration, CV tracking, ThothFlex, registration, outreach or the college pilot is complete.
 
+## Evidence reconciliation — 6 December 2026
+
+The current-main release checklist below is preserved as dated 25 October Preview acceptance; it must not be confused with later unmerged engineering branches.
+
+- **PR #26** adds SQL-backed signed onboarding, account/role-denial and independent synthetic Employer/Recruiter company-isolation verification. Its exact CI runs are recorded in PR #26; the branch remains unmerged and these checks are not current-main release evidence.
+- **PR #20** contains a substantive disposable PostgreSQL 18 `pg_dump`/`pg_restore` rehearsal, but its branch is diverged (1 ahead, 10 behind current main). Historical run 41014452079 passed on its old head. The fresh main-based port in PR #32 passed exact-head CI run [47616576348](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47616576348) on code SHA `42eb9c1714eddabf8daa8f9fed8e61d84a892642`: 278 tests/21 files and an explicit PostgreSQL 18 `pg_dump`/`pg_restore` PASS line. A subsequent documentation-only commit is subject to its own CI.
+- **PR #25** records a Production Clerk proxy/startup incident and fail-closed correction. Its 2 December inventory confirmed variable names/targets only, not secret values or issuer/proxy correspondence. The last recorded Production HTTP 500 and incomplete-proxy observations are historical; a fresh authenticated runtime check is still required. No Production settings or deployment are changed by this branch.
+
 ## Current release checklist
 
 This is the authoritative checklist after the live preview acceptance run on 25 October 2026. The dated sections below preserve earlier evidence and are historical snapshots.
@@ -162,3 +170,53 @@ The owner confirmed there is no owned HiredFlex domain yet and approved neomarot
 Owner confirms formal WhatsApp and Google Forms intake has not started. Existing WhatsApp vacancy group of 300+ is owner-reported community context, not a consented intake database. Airtable schema evidence does not establish populated candidate records. Google Forms is deferred; a manual private WhatsApp pilot is prepared in WHATSAPP-INTAKE-PLAN.md, with no activation or external messages.
 
 RETENTION-POLICY-DRAFT.md v0.2 adds conditional operational rows and provider, minimisation, access, consent-version, Information Officer registration and incident-response requirements. The schedule is not effective and no deletion runs. Before real intake, approve the actual notice/scope, register the appropriate officer, confirm operators/providers, complete the synthetic QA/delivery and privacy checks, and resolve applicable candidate-fee/service boundaries as recorded in REGISTRATION-PREPARATION.md. These documentation additions do not tick implementation or production gates and do not expand the platform's accepted stages.
+
+## Continuation verification — 14 December 2026
+
+This dated addendum records only fresh evidence inspected on 14 December; it does not replace the 25 October live Preview acceptance record or the 28 October Production authentication recovery audit.
+
+### Documentation and CI
+
+The open backup/restore and release-documentation PR #32 targets main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`. Its current head at inspection was `0488f4b194db0a18366911f9fa5dc711f354ddb0` on `codex/phase5-backup-restore-current-main-2026-12-06`.
+
+- CI run [49077515143](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/49077515143) passed for documentation commit `754ca809ff624a3a0411d138dd36b36e62b548e3`.
+- CI run [49077587977](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/49077587977) passed for current PR #32 head `0488f4b194db0a18366911f9fa5dc711f354ddb0`.
+- Both completed all recorded workflow steps: npm ci, typecheck, build, packaged startup, lint, format check, Vitest and disposable PostgreSQL verification. The run records establish CI success for these commits; they do not establish live Clerk browser acceptance or Production readiness.
+
+The Phase 5 handoff sequence on this branch now explicitly replaces the historical screen-building steps with verification of the Phase 6 workspaces. The README on this branch also correctly records PR #1 as merged. These changes remain unmerged in PR #32; main has not been changed by this continuation.
+
+### PR #26 review state
+
+PR #26 remains open against main, head `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`, four commits ahead of main and zero behind at inspection. GitHub returned no submitted PR reviews and no inline review threads. Its recorded CI evidence remains historical exact-head evidence; normal maintainer review and merge have not occurred. Do not treat the absence of review comments as approval.
+
+### Configured Preview deployment metadata
+
+Vercel returned a READY Preview deployment for the main `hiredflex-platform` project:
+
+- Deployment: `dpl_FWdy3q3SyvA2GtYYFApPHJnF4iEw`
+- Branch: `codex/phase5-backup-restore-current-main-2026-12-06`
+- Exact deployed SHA: `0488f4b194db0a18366911f9fa5dc711f354ddb0`
+- Preview URL: https://hiredflex-platform-pingjhy6t-hired-flex1.vercel.app
+- Deployment created 13 December 2026; Vercel state was READY when read on 14 December.
+
+A second linked project, `hiredflex-platform-ptor`, also returned a READY deployment for the same SHA. It is a separate Vercel project and must not be conflated with the primary `hiredflex-platform` Preview.
+
+The browser/web fetch route could not access either Preview URL, so this run did not verify page rendering, readiness, authentication, session persistence or role journeys. A read-only Vercel runtime-log query for the primary Preview's most recent 30 minutes returned no error/fatal records. The attempted 24-hour log window was rejected because the Hobby plan does not retain that range; this is not evidence of an empty 24-hour log window.
+
+### Figma Make inspection
+
+The supplied [HiredFlex Figma Make prototype](https://www.figma.com/make/xNiwwAOZfsOz5tjWHEDmeK/HiredFlex-%E2%80%94-Stage-1-COMPLETE-%E2%80%94-26-Sep-2026) was opened in a Figma review session and its comments endpoint returned zero comments. The installed skill registry returned no skills. The Figma design-to-code tool requires the `figma-design-to-code` guidance to be loaded before use; that guidance was not available through the installed skill registry or an exposed resource-reading tool in this run. Therefore no design-context call was made.
+
+Screens, visual tokens and prototype interactions inspected: zero. Figma changes: none. The existing route/API map above remains a set of application comparison targets, not verified frame mappings. Preserve prototype Stages 1–2; do not infer design discrepancies or modify the Make file without an actual visual inspection.
+
+### Current acceptance disposition
+
+- **Implemented:** Phase 5/6 web and API capabilities documented on main; the PR #32 documentation corrections are implemented on its branch.
+- **CI tested:** PR #32 current head passes all listed automated workflow steps.
+- **Preview deployment metadata:** READY for the exact PR #32 head.
+- **Live browser acceptance this run:** NOT TESTED; Preview URL was inaccessible through the available browser fetch route.
+- **Production authentication:** remains blocked by the separate intended Production Clerk instance/domain and configuration issues recorded in [Production authentication recovery](PRODUCTION-AUTH-RECOVERY-2026-10-28.md).
+- **Independent-user isolation:** synthetic CI evidence exists in PR #26; independent live Candidate, Employer and Recruiter browser identities remain unverified.
+- **Figma visual acceptance:** BLOCKED as described above.
+
+Next smallest action: use an authorised browser/session capable of reaching the configured primary Preview, confirm the deployed SHA and environment separation, then execute the documented synthetic independent-identity acceptance procedure. Do not mutate Preview data until those prerequisites and a disposable/synthetic test identity setup are confirmed. Production activation, migration, deployment and launch remain separately approval-gated.
