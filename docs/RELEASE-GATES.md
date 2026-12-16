@@ -220,3 +220,40 @@ Screens, visual tokens and prototype interactions inspected: zero. Figma changes
 - **Figma visual acceptance:** BLOCKED as described above.
 
 Next smallest action: use an authorised browser/session capable of reaching the configured primary Preview, confirm the deployed SHA and environment separation, then execute the documented synthetic independent-identity acceptance procedure. Do not mutate Preview data until those prerequisites and a disposable/synthetic test identity setup are confirmed. Production activation, migration, deployment and launch remain separately approval-gated.
+
+
+## Continuation verification — 16 December 2026
+
+This addendum records fresh exact-head CI, configured Preview and Figma Make observations from 16 December. It does not change Production or close the live-user release gates.
+
+### PR #32 exact-head CI and Preview
+
+PR #32 remains open against main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`, on branch `codex/phase5-backup-restore-current-main-2026-12-06`, at head `e00ce53ad698d7addc67bef43f34ce3b0d8d5c5c`. GitHub currently reports the PR as non-mergeable; no review submissions were returned. Do not merge or assume review approval.
+
+- The preceding run [49230632778](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/49230632778) failed at Prettier on `docs/RELEASE-GATES.md`; downstream Vitest and PostgreSQL steps were skipped.
+- The formatting-only correction was committed as [e00ce53](https://github.com/Neo1999-bot/hiredflex-platform/commit/e00ce53ad698d7addc67bef43f34ce3b0d8d5c5c).
+- Exact-head [CI run 49477124151](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/49477124151) completed successfully. Inspected job `152311310449` confirms npm ci, typecheck, build, packaged startup, ESLint, Prettier, Vitest and PostgreSQL verification all passed. Vitest reports 278 tests across 21 files. PostgreSQL 18 explicitly reports the disposable `pg_dump/pg_restore` rehearsal PASS, twelve table contents/history/four migration rows and constraints/indexes/enums/normalisation/foreign-key/active-uniqueness checks, followed by the existing lifecycle, rollback, concurrency and HTTP workflow PASS. Expected negative-test SQL errors and dependency/runtime deprecation notices appeared in service logs; the job conclusion remained success.
+- Vercel reports the primary `hiredflex-platform` Preview deployment READY for this exact SHA: deployment `dpl_C9mBQQ8zk7zGewnKGC4uK6jVD81n`, URL https://hiredflex-platform-ngd8g5nyk-hired-flex1.vercel.app. The separate `hiredflex-platform-ptor` project also reports READY for the same SHA; it is not the primary project.
+- Read-only authenticated Preview fetches on 16 December returned HTTP 200 for `/`, `/health/live` (body `{"status":"ok"}`) and `/health/ready` (body `{"status":"ready"}`). This establishes basic page delivery and process/readiness endpoints for this Preview revision only. It does not establish Clerk sign-in, email verification, browser cookie/session persistence, sign-out/refresh or independent Candidate/Employer/Recruiter journeys.
+
+### Current PR and main-branch boundary
+
+PR #26 remains open at `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`; no submitted reviews were returned. Its synthetic signed-onboarding, persisted account/role-denial and Employer/Recruiter company/assignment-isolation checks remain branch-only evidence, not merged main behavior or live Clerk/browser acceptance. Do not duplicate its verifier work.
+
+The repository default branch remains `main` at the PR #32 base SHA above. Main's Phase 5, Phase 6 and release documents still contain older snapshots; the corrected Phase 5/6 responsibility boundary and newer release evidence remain on open PR #32. No main update or PR merge occurred.
+
+### Figma Make inspection — 16 December
+
+A new Figma review session opened the supplied Make file in the embedded thread surface. The Make comments endpoint returned zero comments. The installed skill registry returned no skills. The available metadata and screenshot tools explicitly do not support Figma Make, and the design-context tool requires unavailable `figma-design-to-code` guidance. Therefore no screen, frame, design token, interaction or source asset was visually inspected; no Figma content was changed. The route/API table remains a traceability target, not a verified frame-to-route comparison. Preserve accepted prototype Stages 1–2.
+
+### Acceptance disposition
+
+- **Implemented:** the documentation formatting correction is committed on PR #32's development branch.
+- **CI tested:** exact current PR #32 head passed all eight workflow stages listed above.
+- **Preview verified:** exact SHA is READY; root, liveness and readiness returned HTTP 200 through read-only authenticated Preview fetches.
+- **Live sign-in/session/onboarding and independent role journeys:** NOT TESTED.
+- **Production authentication/configuration and launch:** NOT ACCEPTED; remain separately approval-gated.
+- **Figma visual acceptance:** BLOCKED by Make inspection support and unavailable design-to-code guidance.
+- **Review/integration:** PR #32 and PR #26 remain open; no review approval or merge is claimed.
+
+Next smallest action: obtain normal human review and resolve PR #32's non-mergeable state without bypassing repository protections; then use the configured Preview with disposable independent identities to run the documented browser acceptance scenarios. Keep Production changes and launch decisions separate.
