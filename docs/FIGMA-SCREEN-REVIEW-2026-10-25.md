@@ -46,3 +46,45 @@ Automated checks cover catalog expiry, source metadata exposure without database
 `/#profile` is the bounded profile/readiness increment from CODEX-BUILD-PROMPT.md, using existing account/profile and declared-skill APIs. It reuses current cards, tabs, chips, buttons and responsive styling. The supplied dashboard references at 130217/131259/131310 show a sample 75% completion indicator; this implementation deliberately uses an explainable checklist instead of reproducing an unsupported percentage. No editable Make screen was newly inspected or changed in this increment, and no pixel-fidelity or two-way-sync claim is made.
 
 Mapping: My profile → `/#profile` → GET `/candidate/profile`, GET `/candidate/skills`, existing authenticated session name/email. Statuses mean saved account, declared skills present/absent and document verification Not checked. Missing skills do not prevent applying. CV upload, evidence verification, expanded education/experience fields and recruiter readiness scoring remain separately gated. Screenshots establish design references, not persisted verification.
+
+## Supplemental static mobile references — reviewed 1 December 2026
+
+Five additional archived screenshots from the saved project records were opened visually on 1 December. Their filenames identify 25 October 2026 captures; they are static prototype references, not a current render of the Figma Make file. The existing 31-image review above remains unchanged. The live Make file still cannot be opened through the supported design-context path, so no current frame/node IDs, executed interactions, variables or design tokens are inferred.
+
+### Screen-by-screen mapping
+
+**`Screenshot_20261025_132243_Figma.jpg` — mobile public menu**
+
+- Prototype: Services, Jobs, How it works, For employers and Get started.
+- Application: root shell in `src/web/site.ts`; public sections `#services`, `#jobs`, `#how-it-works`, `#for-employers`, `#workspace` and `#support`. The application menu also exposes For recruiters and Support; its menu label is Opportunities rather than Jobs.
+- Classification: menu wording/structure differs, but the mapped destinations exist. This is a design discrepancy, not a functional defect.
+
+**`Screenshot_20261025_132306_Figma.jpg` — employer landing**
+
+- Prototype: Find talent, Submit a vacancy, Discover candidates and Screen & shortlist.
+- Application: public `#for-employers`, approved workspace `#employer`, and access request `#employer-access`. Existing APIs include `GET /employer/companies`, `GET/POST /employer/vacancies`, `GET /employer/recruiters`, vacancy recruiter assignment and authorised-vacancy applications.
+- Classification: the application supports draft creation, structured requirements, recruiter assignment and review of applications for authorised vacancies. It does not provide a searchable candidate directory or general candidate discovery. The broader prototype wording is outside the current release, not a defect.
+
+**`Screenshot_20261025_132321_Figma.jpg` — employer access**
+
+- Prototype: Create employer account and Log in to employer space.
+- Application: public `#employer-access` explains how to request access; `#employer` opens only for an existing approved Employer assignment.
+- Classification: public employer self-signup is not implemented. Company-scoped roles are deliberately operator-approved; this is an authorization boundary, not a defect.
+
+**`Screenshot_20261025_132328_Figma.jpg` — employer account form**
+
+- Prototype: account setup with a name and work email.
+- Application: `POST /auth/onboard` is Candidate-only and requires a verified primary email. Employer identity/role provisioning is separate and is not exposed as a public signup action.
+- Classification: no public employer-account form or endpoint exists in the approved release. Do not add one without a separate product/security decision.
+
+**`Screenshot_20261025_132345_Figma.jpg` — company setup form**
+
+- Prototype: company name, industry, location and size.
+- Application: approved Employer sessions read their companies through `GET /employer/companies`; the current public application has no company-creation form or public company-creation endpoint.
+- Classification: self-service company creation is not part of the current release. Company records and company-scoped roles remain operator-controlled; this is an intentional scope/security boundary.
+
+### Source checks and implementation boundary
+
+The comparison used main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9` source in `src/web/site.ts`, `src/web/public-pages.ts`, `src/web/client.ts`, `src/auth/identity.ts` and `src/routes.ts`. The public `#for-employers` and `#employer-access` pages are present; the protected Employer workspace resolves persisted company assignments. Candidate onboarding creates only a Candidate assignment after verified-primary-email validation. The recruiter workspace is restricted to assigned vacancies.
+
+**No Figma edits and no application changes were made for these screenshots.** The static references do not establish current Make behavior or a pixel-level comparison. The public employer/company setup screens are recorded as prototype-to-application scope differences, not approved feature requests. Preserve Stage 1 and Stage 2; do not introduce public Employer/Recruiter role assignment, candidate-directory access, interview/offer states, notifications or other deferred functionality.
