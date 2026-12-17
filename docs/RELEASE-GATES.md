@@ -257,3 +257,16 @@ A new Figma review session opened the supplied Make file in the embedded thread 
 - **Review/integration:** PR #32 and PR #26 remain open; no review approval or merge is claimed.
 
 Next smallest action: obtain normal human review and resolve PR #32's non-mergeable state without bypassing repository protections; then use the configured Preview with disposable independent identities to run the documented browser acceptance scenarios. Keep Production changes and launch decisions separate.
+
+
+## Exact-head CI refresh — 17 December 2026
+
+This entry corrects the 16 December status report's pending label for the predecessor verification run. It records CI evidence only; it does not establish the later documentation-only commit's exact-head checks, authenticated browser acceptance, Production readiness or approval to merge.
+
+- **PR #32:** GitHub issue/PR metadata currently reports state `open`, head `not returned`, base `not returned`, mergeable `unknown`. No merge or review submission was made in this run.
+- **Exact CI run #158:** [49477124151](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/49477124151) completed successfully for code commit `e00ce53ad698d7addc67bef43f34ce3b0d8d5c5c`. Job `152311310449` records npm ci, typecheck, build, packaged startup verification, ESLint, Prettier, Vitest and PostgreSQL verification all completed successfully. The run's tests were reported as 278 across 21 files in the preceding evidence record; the job-step listing confirms the test and PostgreSQL stages completed, but this refresh did not retrieve their detailed logs.
+- **Subsequent docs-only commit:** `4daf11a7b2298ff6502be9bad4dd2e113323b13c` adds release evidence. Its exact-head workflow run was not returned by the available commit workflow-run query in this inspection. Do not inherit the predecessor's green CI; check the Actions page for the current head.
+- **Phase boundary:** main's `docs/PHASE-5.md` explicitly marks its old screen/deployment sequence historical and superseded by Phase 6. Phase 5 remains PostgreSQL lifecycle/rollback/concurrency verification; Phase 6 remains web interface, managed identity, onboarding and role-scoped workspaces. Main's Phase 5/6 and release documents remain older than the open PR branch's latest evidence and should be reconciled only through reviewed integration.
+- **Figma:** the main Phase 6 flow map already provides route/API targets but explicitly says they are not verified Make frame mappings. The Make file remains unrendered in this run; no Figma screens, tokens, interactions or edits are claimed.
+
+**Release verdict: NO-GO.** The green predecessor CI is useful exact-head engineering evidence, not a release acceptance. Current-head CI/Preview status, live Clerk sign-in/session/onboarding, independent Candidate/Employer/Recruiter browser and isolation checks, Production identity configuration, privacy/retention, recovery, mobile/accessibility and actual Figma visual comparison remain open.
