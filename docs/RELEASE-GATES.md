@@ -270,3 +270,34 @@ This entry corrects the 16 December status report's pending label for the predec
 - **Figma:** the main Phase 6 flow map already provides route/API targets but explicitly says they are not verified Make frame mappings. The Make file remains unrendered in this run; no Figma screens, tokens, interactions or edits are claimed.
 
 **Release verdict: NO-GO.** The green predecessor CI is useful exact-head engineering evidence, not a release acceptance. Current-head CI/Preview status, live Clerk sign-in/session/onboarding, independent Candidate/Employer/Recruiter browser and isolation checks, Production identity configuration, privacy/retention, recovery, mobile/accessibility and actual Figma visual comparison remain open.
+
+## Fresh release-gate refresh — 18 December 2026
+
+This run refreshed repository, open-PR, CI lookup, release documents and saved HiredFlex handover evidence. It adds no new application behavior and does not imply release approval.
+
+### Repository and current review branch
+- Repository default branch is `main`; PR #32 records its base as `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`.
+- PR #32 remains OPEN and NOT MERGED; current head is `48299e5c5f63a95dbdb4b50aa76adfcfa57acb82` on `codex/phase5-backup-restore-current-main-2026-12-06`. GitHub reports it non-mergeable.
+- Latest Vercel bot status comment on 17 December reports the PR-head Preview deployment READY for the same commit (deployment metadata). This does not prove live browser acceptance or Production readiness.
+- The GitHub commit-workflow lookup for the current documentation head returned no runs for the queried pull_request and push events. Therefore **exact-head CI is not confirmed by this refresh**; predecessor code-head CI remains separate evidence. No checks were rerun locally.
+- The fresh open-PR inventory includes #32 (backup/restore port and release evidence), #31/#20 (older backup/restore review/implementation), #26 (synthetic signed onboarding and identity/company isolation), #21/#22 (retention governance/review), #27/#28 (Vercel analytics/Speed Insights drafts), and #18 (requirement/publication races). They are open branches, not main behavior. Reuse existing evidence; do not duplicate or merge them.
+
+### Phase evidence and saved handover
+The saved 18 October handover PDF was searched and reviewed as historical acceptance guidance. It identifies live Candidate/Employer/Recruiter journey, exact deployed revision/configuration, Figma fidelity, browser/mobile/accessibility QA and privacy/support readiness as must-fix acceptance evidence. Its PR #1 status and test totals are superseded by current repository evidence; it is not today's live audit.
+
+Current Phase 5 document explicitly treats the old screen/deployment checklist as historical and superseded by Phase 6. Phase 5 = disposable PostgreSQL lifecycle, transaction, rollback, concurrency and logical backup/restore verification. Phase 6 = web workspaces, managed identity, onboarding and role-scoped access. Do not rebuild Phase 5 screens or treat synthetic PostgreSQL/JWT tests as browser Clerk proof.
+
+### Figma Make — 18 December
+The supplied HiredFlex Make URL remains the intended prototype reference. Current repository documentation records that Make session creation is unsupported by the available inspection route, the required design-to-code guidance is unavailable, and metadata/screenshot APIs cannot render Make frames. This refresh did not inspect any actual frame/screen, interaction, variable or asset and made no Figma changes. Existing route/API mapping is not a verified frame-to-route map; visual parity and design discrepancies remain UNKNOWN. Preserve prototype Stages 1–2.
+
+### Release disposition
+- Implemented: existing PR #32 backup/restore port and documentation evidence on its branch; this run records fresh state only.
+- Tested: historical exact code-head CI passed as documented in PR #32. No exact CI run was returned for current head `48299e5` in this query; current-head test status remains unconfirmed here.
+- Preview: Vercel bot status says exact PR head READY; protected/live endpoint acceptance not performed in this run.
+- Live Clerk sign-in, browser session persistence/refresh/sign-out, independent Candidate/Employer/Recruiter journeys and cross-company/assignment isolation: NOT VERIFIED in live browser.
+- Production identity/runtime: NOT ACCEPTED; prior release-gate evidence records invalid Production Clerk key format/runtime errors, and no fresh credential/config inspection or Production change was made.
+- Figma visual acceptance, mobile/accessibility, privacy/retention/support, managed-provider recovery/RPO/RTO and human review/merge remain open.
+
+**Release verdict: NO-GO.** No merge, Production promotion/configuration, live migration, destructive/live-data test, paid resource, external communication or business/legal commitment was made.
+
+Next smallest action: obtain a normal human review/resolve PR #32's non-mergeable status through GitHub protections; verify exact-head CI from Actions, then perform approved Preview browser acceptance with disposable independent identities. Figma visual review needs an accessible Make export/inspection path or authorized design collaborator.
