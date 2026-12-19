@@ -11,6 +11,9 @@ async function main(): Promise<void> {
     checkDatabase: database.ping,
     logger: config.nodeEnv !== "test",
     ...(readIdentityConfig() ? { identity: readIdentityConfig()! } : {}),
+    ...(config.integrationApiKey
+      ? { integrationApiKey: config.integrationApiKey }
+      : {}),
   });
 
   app.addHook("onClose", async () => database.close());

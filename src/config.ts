@@ -3,6 +3,7 @@ export interface AppConfig {
   host: string;
   port: number;
   nodeEnv: "development" | "test" | "production";
+  integrationApiKey?: string;
 }
 
 export function readConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -33,10 +34,18 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     throw new Error("NODE_ENV must be development, test, or production");
   }
 
+  const integrationApiKey = env.HIREDFLEX_INTEGRATION_API_KEY;
+  if (integrationApiKey !== undefined && integrationApiKey.length < 32) {
+    throw new Error(
+      "HIREDFLEX_INTEGRATION_API_KEY must be at least 32 characters",
+    );
+  }
+
   return {
     databaseUrl,
     host: env.HOST ?? "127.0.0.1",
     port,
     nodeEnv: nodeEnv as AppConfig["nodeEnv"],
+    ...(integrationApiKey ? { integrationApiKey } : {}),
   };
 }

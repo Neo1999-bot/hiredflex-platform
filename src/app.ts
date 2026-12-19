@@ -16,6 +16,7 @@ import { registerWorkflowRoutes } from "./routes.js";
 import { registerMatchingRoutes } from "./matching-routes.js";
 import { registerStructuredDataRoutes } from "./structured-data-routes.js";
 import { registerVacancyMatchDiscoveryRoutes } from "./vacancy-match-discovery-routes.js";
+import { registerIntegrationRoutes } from "./integration-routes.js";
 import { ApiError } from "./api/errors.js";
 import {
   readIdentityConfig,
@@ -33,6 +34,7 @@ export interface AppDependencies {
   ) => AuthenticatedPrincipal | null | Promise<AuthenticatedPrincipal | null>;
   logger?: boolean;
   identity?: IdentityConfig;
+  integrationApiKey?: string;
 }
 
 export function buildApp({
@@ -41,6 +43,7 @@ export function buildApp({
   resolvePrincipal,
   logger = true,
   identity,
+  integrationApiKey,
 }: AppDependencies): FastifyInstance {
   const app = Fastify({
     logger: logger
@@ -60,6 +63,7 @@ export function buildApp({
   registerMatchingRoutes(app, db);
   registerStructuredDataRoutes(app, db);
   registerVacancyMatchDiscoveryRoutes(app, db);
+  registerIntegrationRoutes(app, db, integrationApiKey);
 
   app.get("/health/live", async () => ({ status: "ok" }));
   app.get("/health/ready", async (_request, reply) => {
@@ -126,6 +130,9 @@ export default async function handler(
       checkDatabase: database.ping,
       logger: config.nodeEnv !== "test",
       ...(readIdentityConfig() ? { identity: readIdentityConfig()! } : {}),
+      ...(config.integrationApiKey
+        ? { integrationApiKey: config.integrationApiKey }
+        : {}),
     });
     app.addHook("onClose", database.close);
     try {
