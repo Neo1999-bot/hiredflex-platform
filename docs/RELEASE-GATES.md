@@ -301,3 +301,43 @@ The supplied HiredFlex Make URL remains the intended prototype reference. Curren
 **Release verdict: NO-GO.** No merge, Production promotion/configuration, live migration, destructive/live-data test, paid resource, external communication or business/legal commitment was made.
 
 Next smallest action: obtain a normal human review/resolve PR #32's non-mergeable status through GitHub protections; verify exact-head CI from Actions, then perform approved Preview browser acceptance with disposable independent identities. Figma visual review needs an accessible Make export/inspection path or authorized design collaborator.
+
+## Fresh release-gate verification — 19 December 2026
+
+This run refreshed the repository, PRs, exact commit statuses, Phase 5/6 documents, saved HiredFlex handover and the supplied Figma Make reference. It records verification only; no application behavior or provider configuration changed.
+
+### Repository and review state
+- Repository default branch is `main`; current main remains `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`.
+- PR #1 is CLOSED and MERGED (merge commit `2eb6661b15cbc31887b233250a7eb50dd33be22b`). The old `phase-5-postgres-verification` branch is historical, not an active implementation target.
+- PR #32 remains OPEN and NOT MERGED against main. Current head is `1e2cabb80d512e95b6fc2743aef691018d100c31` on `codex/phase5-backup-restore-current-main-2026-12-06`; GitHub reports it non-mergeable.
+- PR #32 has no submitted reviews and no inline review threads returned by the current review queries. No review approval is inferred.
+- PR #26 remains OPEN and NOT MERGED at `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`; its signed synthetic onboarding/account-role/company-assignment checks are branch evidence, not merged main behavior or live Clerk browser acceptance.
+- The open-PR inventory was refreshed. Reuse the existing #32 backup/restore and #26 identity work; do not create duplicate implementation branches.
+
+### Exact-head checks and Preview
+- For PR #32 head `1e2cabb80d512e95b6fc2743aef691018d100c31`, GitHub returned **zero workflow runs** for both queried `pull_request` and `push` events. This is a no-run result, not a pass or a failure.
+- The combined commit status contains three successful Vercel contexts: `hiredflex-platform-ptor`, the HiredFlex deployment summary and `hiredflex-platform`. The latest Vercel bot comment reports the PR #32 Preview READY, updated 18 December 2026. Deployment metadata does not prove application startup, authenticated browser acceptance or Production readiness.
+- The predecessor code-head run `47616576348` passed 278 tests across 21 files and the disposable PostgreSQL 18 backup/restore rehearsal on code SHA `42eb9c1714eddabf8daa8f9fed8e61d84a892642`. It is not CI evidence for the later documentation head `1e2cabb`.
+- No local tests were run in this task. Exact-head CI remains **UNCONFIRMED**.
+
+### Phase boundary and release acceptance
+- Current `docs/PHASE-5.md` explicitly labels its original screen/deployment sequence historical and superseded by Phase 6. Phase 5 owns disposable PostgreSQL lifecycle, migration reruns, transaction rollback, concurrency and backup/restore.
+- Current `docs/PHASE-6.md` owns the web interface, managed identity, onboarding and role-scoped workspaces. Its route/API table is application wiring evidence, not a verified Figma frame map.
+- PR #26's CI run `42173260357` documents synthetic signed Candidate onboarding, persisted account/role denial and Employer/Recruiter company/assignment isolation. It does not prove real Clerk browser cookies, refresh, sign-out or independent live user provisioning.
+- Live sign-in/session/onboarding and separate Candidate, Employer and Recruiter browser journeys remain NOT VERIFIED in this run. Production identity/runtime acceptance remains open; historical Production key-format/runtime errors are retained as dated evidence, not re-tested today.
+
+### Figma Make inspection — 19 December 2026
+- Opened the supplied Make URL in the embedded Figma thread surface and created a review session. The app-open result confirmed only that the thread surface opened; it returned no screen/frame content.
+- The available skill registry returned no skills, so the required `figma-design-to-code` guidance could not be loaded. Per the Figma tool contract, no design-context call was made without that guidance.
+- No actual screen/frame, interaction, variable, asset or component was inspected. No Figma edits were made. Visual parity and design discrepancies remain **UNKNOWN**. Preserve accepted prototype Stages 1–2.
+- The 18 October handover PDF remains historical. Its must-fix acceptance items—complete live journeys, exact deployment/configuration evidence, visual comparison, browser/mobile/accessibility QA, privacy/support readiness and reviewed release—remain applicable; current repository evidence supersedes its old PR #1 status.
+
+### Disposition
+- Implemented this run: no application code changes. This entry is a dated release-evidence update on the existing PR #32 branch.
+- Tested this run: no local tests; no exact-head GitHub Actions run returned. Vercel status contexts are successful deployment checks only.
+- Live-verified this run: no protected Preview sign-in, session, onboarding or role journey; no Production change.
+- Must-fix: exact-head CI; normal review/resolution of PR #32's non-mergeable state; live authenticated synthetic-identity browser acceptance; Production identity/runtime acceptance under separately approved release authority; Figma visual acceptance; mobile/accessibility and privacy/retention/support decisions; recovery ownership and human release review.
+
+**Release verdict: NO-GO.** No PR merge, Production promotion/configuration, live migration, destructive/live-data test, paid resource, external communication or business/legal commitment occurred.
+
+Next smallest action: resolve the ordinary review/base condition on PR #32 without bypassing GitHub protections, then obtain a fresh exact-head CI run. In parallel, a normal authorized Preview browser session with three disposable independent identities can close the live Phase 6 acceptance gap. Figma comparison remains blocked until the required design-to-code guidance or an accessible export/source route is available.
