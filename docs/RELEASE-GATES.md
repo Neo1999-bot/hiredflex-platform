@@ -341,3 +341,42 @@ This run refreshed the repository, PRs, exact commit statuses, Phase 5/6 documen
 **Release verdict: NO-GO.** No PR merge, Production promotion/configuration, live migration, destructive/live-data test, paid resource, external communication or business/legal commitment occurred.
 
 Next smallest action: resolve the ordinary review/base condition on PR #32 without bypassing GitHub protections, then obtain a fresh exact-head CI run. In parallel, a normal authorized Preview browser session with three disposable independent identities can close the live Phase 6 acceptance gap. Figma comparison remains blocked until the required design-to-code guidance or an accessible export/source route is available.
+
+
+## Fresh verification update — 20 December 2026, 08:22 SAST
+
+This entry refreshes evidence against main, the current PR #32 branch/head, Phase 5/6 and release documents, the independent Preview identity acceptance procedure, the saved 18 October HiredFlex handover, prior release evidence, current commit CI/status, and Vercel deployment metadata. It records a read-only verification pass and does not change application code or provider configuration.
+
+### Current repository / branch state
+- Main remains `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`; PR #1 is merged at `2eb6661b` and the former `phase-5-postgres-verification` branch is historical.
+- Existing PR #32 is still the active backup/restore + release-documentation branch. Its latest documented commit is `08d7e029e0b696d7398d0fdeb3efc782a913d75c` on `codex/phase5-backup-restore-current-main-2026-12-06`. Reused the branch; no competing branch or PR was created.
+- PR #32 changed 11 files, including verification workflow/scripts/tests and README, Phase 5/6, release gates and the identity acceptance/reconciliation documents. This run did not alter that diff.
+- PR #32 has no submitted review and no inline review threads in the current GitHub review queries. GitHub's earlier non-mergeable condition remains a review/base blocker; no merge or protection bypass occurred.
+
+### Exact-head checks and deployment
+- Fresh GitHub Actions lookups for `08d7e029...` returned **zero runs** for both `pull_request` and `push`. This is NOT TESTED / unconfirmed, not a pass or failure.
+- The combined commit status returns four successful Vercel contexts (PTOR, HiredFlex deployment summary, v0-project and HiredFlex project). Vercel deployment metadata independently identifies Preview deployment `dpl_HEEaZzARtnctfcRcMa45AFB7JNrC`, READY for exact SHA `08d7e029...`, region iad1. It is a protected Preview and a READY build is not authenticated browser acceptance.
+- Current Production metadata lists deployment `dpl_9VwsMLeJ6BCFL3kMdccw1muxY8kZ`, READY from main SHA `f3d578a255e3b7072c62246bc2ea5c30e276c51b`. No Production runtime, identity, database or role acceptance was performed. No deployment was promoted or changed.
+- Predecessor exact code-head CI `47616576348` for `42eb9c1714eddabf8daa8f9fed8e61d84a892642` remains recorded as 278 tests / 21 files plus PostgreSQL 18 disposable pg_dump/restore PASS. It does not certify the current documentation head.
+
+### Phase 5 / Phase 6 / saved evidence reconciliation
+- Phase 5's old screen/deployment checklist is explicitly historical and superseded by Phase 6. Phase 5 is PostgreSQL migrations, lifecycle, transaction rollback, concurrency and logical backup/restore; Phase 6 is web workspaces, managed identity, onboarding and role-scoped journeys. Prototype Stages 1–2 remain separate and accepted.
+- PR #26 remains the existing synthetic signed onboarding/account-role-denial and Employer/Recruiter company/assignment isolation work. Its CI is branch evidence, not live Clerk browser proof. Do not duplicate it or claim independent browser sessions based on JWT/SQL tests.
+- Main's release/Phase 5/Phase 6 documents remain older than the current PR #32 evidence; current release status is recorded on the development branch until normal review/integration. Saved 18 October handover is historical and its old PR #1 open status is superseded by current GitHub evidence. Its outstanding live journeys, production configuration, Figma, mobile/accessibility, privacy/support and human release decisions remain valid gates.
+- `docs/PREVIEW-INDEPENDENT-IDENTITY-ACCEPTANCE.md` remains a procedure/template, not an executed test record. Candidate A, Employer A and Recruiter A require independent synthetic accounts/profiles, session refresh/sign-out, positive and negative company/assignment checks, browser network/console and cleanup. No test identities or live mutations were used in this run.
+
+### Figma Make — inspection blocked
+- The exact supplied Make URL remains referenced in Phase 6. Existing Figma inspection records state session creation rejects /make/ as unsupported, metadata/screenshot paths do not render Make frames, and required design-to-code guidance is unavailable. The embedded thread surface alone returned no actual screen/frame.
+- This run did not inspect frames, screens, interactions, variables, tokens or assets and made no Figma edits. The 31 archived user-supplied mobile screenshots from 25 October are dated static references only; no current Make visual parity is claimed. The route/API table remains a traceability map, not verified frame-to-route mapping. Visual discrepancies are UNKNOWN, distinct from known functional release blockers.
+- Preserve accepted Stages 1–2; no redesign, prototype rebuild or two-way sync claim.
+
+### Disposition and next gate
+- Implemented this run: no application code or tests; this is a refreshed evidence entry.
+- Tested this run: no local test suite; exact-head GitHub Actions returned no run. Vercel statuses/READY are deployment metadata only.
+- Live-verified this run: no authenticated Preview sign-in, session, onboarding, three-role journey, Production acceptance or Figma visual comparison.
+- Must fix: normal human review/resolution of PR #32's non-mergeable state; fresh exact-head CI; protected Preview browser acceptance with independent disposable identities and cleanup; current Production identity/database/origin acceptance under explicit release authority; mobile/accessibility/browser error QA; owner privacy/retention/support and provider recovery decisions; actual Figma screen export/inspection; final release review.
+- Neo input/approval needed: no new code authorization. To close live browser acceptance, provide/enable the ordinary protected Preview browser session and approved synthetic independent test identities; to close Figma, provide an accessible export or supported Design-file reference and the required design-to-code guidance. Production configuration/migration/deployment still requires separate fresh approval.
+
+**Release verdict: NO-GO.** No PR merge, Production change, live migration, destructive/live-data test, paid provisioning, external communication or legal/business commitment occurred.
+
+Next smallest action: obtain fresh exact-head CI for the existing PR #32 head and normal review/base resolution; then execute the already documented synthetic independent-identity Preview acceptance without duplicating PR #26 tests. Figma comparison stays blocked pending an accessible Make export/inspection path.
