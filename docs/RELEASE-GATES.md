@@ -380,3 +380,39 @@ This entry refreshes evidence against main, the current PR #32 branch/head, Phas
 **Release verdict: NO-GO.** No PR merge, Production change, live migration, destructive/live-data test, paid provisioning, external communication or legal/business commitment occurred.
 
 Next smallest action: obtain fresh exact-head CI for the existing PR #32 head and normal review/base resolution; then execute the already documented synthetic independent-identity Preview acceptance without duplicating PR #26 tests. Figma comparison stays blocked pending an accessible Make export/inspection path.
+
+
+## Fresh run verification — 24 December 2026
+
+This entry records current GitHub evidence and separates repository/CI facts from release acceptance. It does not authorize merge, Production promotion/configuration, live migration, destructive/live-data testing, paid provisioning, external communication or legal/business commitments.
+
+### Repository and open review state
+- Repository metadata confirms default branch `main`, public visibility, and current connected-app permissions including push/admin. No direct-main write was made.
+- Main remains `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9` based on the latest inspected main-branch release document; current main file contents remain the 25 October release snapshot. This file fetch did not return a new branch-tip SHA, so the main SHA is recorded as previously documented, not independently refreshed from a commit object today.
+- PR #1 is historical and merged; `phase-5-postgres-verification` is historical.
+- Current open PR inventory returned #32, #26, #22, #21, #20, #18 and #14. PR #32 is the active backup/restore evidence branch; PR #26 contains synthetic signed onboarding and persisted role/isolation verification. PR #22 is stacked on #21, not a direct-main change.
+- PR #32 head is exactly `912d14c955cd5bcf103aa628775e1b2186a87ad8`, based on main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`. GitHub currently reports it open, unmerged and non-mergeable. Review submissions and inline review threads both return empty lists. No merge or protection bypass was attempted.
+
+### Exact-head CI and existing evidence
+- Fresh GitHub Actions workflow-run lookups for PR #32 head `912d14c9...` returned zero runs for both `pull_request` and `push`. Status: NOT TESTED / unconfirmed, not PASS and not FAIL.
+- PR #32 description retains exact code-head CI run 47616576348 for `42eb9c1714eddabf8daa8f9fed8e61d84a892642`: 278 tests across 21 files, Node 24 quality/startup checks, PostgreSQL 18 lifecycle and actual disposable pg_dump/pg_restore verification. This evidence applies only to that code SHA.
+- PR #26 head `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0` remains open/unmerged; its last documented exact-head CI is run 42173260357 (6 November). Synthetic verifier coverage is not live Clerk browser acceptance.
+- No local test suite was run in this task run and no Preview browser session was opened.
+
+### Release document and scope reconciliation
+- Main `docs/RELEASE-GATES.md` still has the 25 October document heading and historical deployment/PR snapshots. This new entry is on the PR #32 development branch only; it does not update main or imply integration.
+- Phase 5 remains PostgreSQL migration/lifecycle/rollback/concurrency/backup-restore verification. Phase 6 remains web workspaces, managed identity, onboarding and role-scoped access. Prototype Stages 1–2 are distinct and preserved.
+- The saved 18 October handover PDF was retrieved from the Library. Its old PR #1-open status is obsolete; it still correctly emphasizes full live recruitment journeys, identity/configuration acceptance, visual design alignment, mobile/browser checks and release documentation. It is historical, not current deployment proof.
+- Existing Phase 6 route/API table and independent Preview acceptance matrix are reused. The acceptance procedure requires three synthetic identities in separate browser profiles, onboarding/session refresh/sign-out, candidate-owned profile/skills/applications, employer company scope, recruiter assignment scope, wrong-role and cross-company negative controls, browser console/network review, narrow mobile checks and safe cleanup. It remains a procedure; no live test result is claimed.
+
+### Figma Make inspection
+- Supplied reference: https://www.figma.com/make/xNiwwAOZfsOz5tjWHEDmeK/HiredFlex-%E2%80%94-Stage-1-COMPLETE-%E2%80%94-26-Sep-2026
+- Current inspection remains blocked: the Make route does not return rendered frames/screens or interaction/component/token data, the supported inspection path rejects the Make file, and required design-to-code guidance is unavailable. No Figma screens, frames, interactions or variables were inspected today; no design was changed.
+- The application route/API map remains a comparison target, not a verified frame-to-route mapping. Archived 31 mobile screenshots from 25 October are static historical references only. Visual discrepancies remain UNKNOWN and must be reported separately from known functional/release blockers. No automatic two-way synchronization is claimed.
+
+### Disposition and next gate
+- Implemented this run: release-evidence note added to the existing PR #32 branch; no application code changed.
+- Tests: no local tests; current-head GitHub Actions lookup returned no run.
+- Live-verified: none for Clerk sign-in/session, independent role journeys, Production, or Figma visual parity.
+- Must-fix next: obtain a fresh exact-head CI run; resolve PR #32's ordinary review/base condition through GitHub's protected workflow; then execute the existing synthetic Preview browser acceptance with three independent identities. Production identity/runtime, backup/restore operational recovery, effective privacy/retention decisions, mobile/accessibility acceptance, current Figma visual comparison and human launch decisions remain release gates.
+- Release verdict: NO-GO. No merge, Production change, live migration, real candidate-data mutation, paid provisioning, external communication or legal/business commitment occurred.
