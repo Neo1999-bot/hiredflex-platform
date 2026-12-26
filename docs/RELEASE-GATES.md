@@ -416,3 +416,36 @@ This entry records current GitHub evidence and separates repository/CI facts fro
 - Live-verified: none for Clerk sign-in/session, independent role journeys, Production, or Figma visual parity.
 - Must-fix next: obtain a fresh exact-head CI run; resolve PR #32's ordinary review/base condition through GitHub's protected workflow; then execute the existing synthetic Preview browser acceptance with three independent identities. Production identity/runtime, backup/restore operational recovery, effective privacy/retention decisions, mobile/accessibility acceptance, current Figma visual comparison and human launch decisions remain release gates.
 - Release verdict: NO-GO. No merge, Production change, live migration, real candidate-data mutation, paid provisioning, external communication or legal/business commitment occurred.
+
+
+## Fresh repository and release evidence — 26 December 2026
+
+This entry supersedes stale status statements in the preceding December snapshots where noted. It is an evidence reconciliation only; it authorises no merge, Production change, live migration, real candidate-data mutation, paid resource, external communication or business/legal commitment.
+
+### Repository and review state
+
+- GitHub repository remains public, default branch `main`. Current main release-gate document still carries the 25 October heading and older PR/deployment snapshots; this entry is on PR #32's branch and does not update main.
+- PR #1 is historical and merged. PR #25 (startup identity validation), #29 (audit diagnostic) and #30 (cross-spawn lockfile pin) are now closed/merged, confirmed by current GitHub PR metadata. This supersedes older paragraphs stating #25/#29/#30 remain open.
+- Current open PRs returned by GitHub: #32 (PostgreSQL backup/restore evidence), #26 (signed onboarding and persisted identity isolation), #22 (retention review stacked on #21), #21 (retention governance reconciliation), #20 (older backup/restore), #18 (requirement/publication race verification) and #14 (Production acceptance blocker documentation). Reuse these branches and avoid duplicating their work.
+- PR #32 remains open against main, head `e634343c37b147c713672981631105a03995d485`, 26 commits ahead and 107 behind at the latest compare. GitHub currently reports it non-mergeable. Its evidence commits do not constitute an integrated main release.
+
+### Exact-head checks and deployment status
+
+- GitHub Actions workflow-run lookup for exact head `e634343c37b147c713672981631105a03995d485` returned no pull-request or push workflow runs. Combined commit status currently reports success for Vercel Preview deployment contexts only; it is not a GitHub Actions test pass.
+- The code-bearing commit `42eb9c1714eddabf8daa8f9fed8e61d84a892642` retains exact CI [run 47616576348](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47616576348): Node 24 install/typecheck/build/packaged startup/lint/format, 278 tests across 21 files and disposable PostgreSQL 18 backup/restore. Actual `pg_dump`/`pg_restore`, twelve restored table contents, migration history, constraints and indexes are documented for that SHA only.
+- PR #26 remains open/unmerged at `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`; its last recorded exact-head CI is [run 42173260357](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/42173260357). This covers synthetic signed onboarding and persisted role/company/assignment denial; it does not establish live Clerk browser sign-in, session refresh/sign-out or independent Preview role journeys.
+- Vercel status contexts for PR #32 report READY/success for HiredFlex Preview and companion projects. Deployment READY is metadata, not authenticated browser acceptance or Production readiness.
+
+### Phase 5 / Phase 6 and Figma
+
+- Phase 5 remains PostgreSQL lifecycle, migrations, rollback, concurrency and backup/restore. Phase 6 remains web workspaces, managed identity, onboarding and role-scoped access. Prototype Stages 1–2 are separate and preserved.
+- Main `docs/PHASE-6.md` route/API table is based on the 25 October code inspection and is a comparison target, not a current screen-by-screen Figma mapping. The existing 31-image mobile screenshot review is historical static evidence only.
+- Figma session was successfully created for the supplied Make file and the file opened in the embedded Figma view on 26 December. Its comments endpoint returned no comments. The available design-context tool requires the `figma-design-to-code` guidance, but no such skill/resource is available in this run; Make metadata/screenshot tools do not support this file type. Therefore actual frames/screens, interactions, variables and components remain uninspected; no Figma edits were made. Visual parity is Unknown, not passed. Do not claim automatic two-way synchronization.
+
+### Disposition
+
+- Implemented this run: this dated status correction in `docs/RELEASE-GATES.md` on the existing PR #32 branch only.
+- Tests: no local tests run for this documentation-only change; exact-head GitHub Actions returned no run. Markdown formatting and link checks remain to be confirmed by CI.
+- Live verified: none for Clerk/browser role journeys, Production runtime/identity or Figma visual parity.
+- Must-fix next: PR #32 normal review/base reconciliation and fresh exact-head CI; then the existing synthetic three-identity Preview browser acceptance. Production identity/runtime, effective privacy/retention, mobile/accessibility, current Figma visual comparison and human launch decisions remain open.
+- Release verdict: NO-GO. No merge, Production promotion/configuration, live migration, real candidate-data mutation, paid provisioning, external communication or legal/business commitment occurred.
