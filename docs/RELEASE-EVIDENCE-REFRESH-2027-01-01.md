@@ -7,7 +7,7 @@ This is a read-only release-evidence refresh committed on a branch from current 
 ## Repository snapshot
 
 - Default branch: `main`.
-- Main SHA observed: `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`.
+- Current main tip observed during the compare: `f3d578a255e3b7072c62246bc2ea5c30e276c51b`. PR #32 still targets its older recorded base `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`; the 27-ahead/107-behind comparison is against current main.
 - PR #1 is closed and merged; `phase-5-postgres-verification` is historical.
 - PR #32 is open and unmerged at `dbabcb257de0faf233798731bde7891df8885471`, based on main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`. GitHub reports it non-mergeable. The current comparison is diverged: 27 commits ahead and 107 behind. Do not merge, force-rebase or overwrite this branch as part of this evidence note.
 - PR #26 is open and unmerged; GitHub reports it non-mergeable. Its signed onboarding and synthetic persisted identity/company/assignment isolation work must be reviewed as existing evidence, not reimplemented in parallel.
@@ -18,7 +18,7 @@ This is a read-only release-evidence refresh committed on a branch from current 
 - PR #32 code head `42eb9c1714eddabf8daa8f9fed8e61d84a892642`: GitHub Actions run [47616576348](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/47616576348) completed successfully. The PR description records 278 tests across 21 files, Node 24 typecheck/build/packaged startup/lint/format, PostgreSQL 18 lifecycle, disposable `pg_dump`/`pg_restore`, restored table/history/constraint/index checks and unchanged source.
 - PR #26 code head `3ac6c64738f828a8bc884989f970bf8e1a2a8ae0`: GitHub Actions run [42173260357](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/42173260357) completed successfully. Its PR record describes synthetic signed onboarding and persisted account/role/company/assignment isolation. This is CI evidence, not live Clerk browser acceptance.
 - Current PR #32 documentation head `dbabcb257de0faf233798731bde7891df8885471`: no pull-request workflow run was returned for this exact SHA. The exact documentation head is therefore not CI-verified.
-- Main `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9`: the latest returned push workflow run is [41357937079](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/41357937079), successful. This is historical main evidence, not evidence for the open PR heads.
+- The latest returned push workflow run for the earlier main revision `aa8026e87c7537bcfb3a760f37cdf8f96132c0e9` is [41357937079](https://github.com/Neo1999-bot/hiredflex-platform/actions/runs/41357937079), successful. It is historical main evidence, not evidence for current main `f3d578a255e3b7072c62246bc2ea5c30e276c51b` or the open PR heads.
 
 ## Phase boundary
 
